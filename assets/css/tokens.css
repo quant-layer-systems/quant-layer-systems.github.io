@@ -1,0 +1,77 @@
+/* Quant Layer Systems — Design Tokens */
+:root {
+  /* --------------------------------------------------
+     Palette — raw hexes
+     -------------------------------------------------- */
+
+  --color-ink-950: #050505;     --color-ink-900: #0A0A0B;
+  --color-gold-700: #8A6A2F;    --color-gold-500: #C9A24B;    --color-gold-300: #E8C77A;    --color-gold-100: #F6E6B0;
+  /* --------------------------------------------------
+     Semantic aliases — the canonical surface model
+     -------------------------------------------------- */
+
+  --color-bg:           var(--color-ink-950);   --color-surface:      var(--color-ink-900);   --color-text:         var(--color-gold-100);  --color-text-muted:   var(--color-gold-300);  --color-accent:       var(--color-gold-500);  --color-accent-dim:   var(--color-gold-700);  --color-border:       var(--color-gold-700);  --color-focus:        var(--color-gold-300);
+  /*
+     WCAG AA contrast pairs (recomputed from hex values):
+       --color-text (champagne #F6E6B0) on --color-bg (#050505)    ≈ 16.4:1  AAA
+       --color-text-muted (#E8C77A) on --color-bg (#050505)        ≈ 12.5:1  AAA
+       --color-accent (#C9A24B) on --color-bg (#050505)            ≈  8.5:1  AAA
+       --color-accent-dim (#8A6A2F) on --color-bg (#050505)        ≈  4.1:1  large text / UI only (≥3:1 AA for large text; fails 4.5:1 AA for normal text)
+       --color-accent-dim (#8A6A2F) on --color-surface (#0A0A0B)   ≈  3.9:1  large text / UI only — prefer gold-500 for body text on surfaces
+  */
+
+  /* --------------------------------------------------
+     Type scale — modular, ratio ≈ 1.2
+     -------------------------------------------------- */
+
+  --font-display:   "Iowan Old Style", "Georgia", "Times New Roman", serif;   --font-body:      "Georgia", "Times New Roman", "Palatino", serif;          --font-ui:        -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; /* UI chrome, navigation */
+  --font-mono:      "SF Mono", "Menlo", "Consolas", monospace;
+  --font-size-base: 1rem;
+  --font-size-xs:   0.694rem;       --font-size-sm:   0.833rem;       --font-size-md:   1rem;           --font-size-lg:   1.2rem;         --font-size-xl:   1.44rem;        --font-size-2xl:  1.728rem;       --font-size-3xl:  2.074rem;       --font-size-4xl:  2.488rem;       --font-size-5xl:  2.986rem;       --font-size-6xl:  3.583rem;       --font-size-7xl:  4.3rem;
+  --line-height-tight:   1.15;      --line-height-snug:    1.35;      --line-height-normal:  1.6;       --line-height-relaxed: 1.8;
+  /* --------------------------------------------------
+     Spacing scale — base unit, numeric steps
+     -------------------------------------------------- */
+
+  --space-unit: 0.25rem;
+  --space-1:  calc(var(--space-unit) * 1);   --space-2:  calc(var(--space-unit) * 2);   --space-3:  calc(var(--space-unit) * 4);   --space-4:  calc(var(--space-unit) * 6);   --space-5:  calc(var(--space-unit) * 8);   --space-6:  calc(var(--space-unit) * 12);  --space-7:  calc(var(--space-unit) * 16);  --space-8:  calc(var(--space-unit) * 20);  --space-9:  calc(var(--space-unit) * 24);  --space-10: calc(var(--space-unit) * 32);  --space-11: calc(var(--space-unit) * 40);  --space-12: calc(var(--space-unit) * 48);
+  /* --------------------------------------------------
+     Radii — restrained, near-square. Aristocratic sharpness.
+     -------------------------------------------------- */
+
+  --radius-none: 0;                 --radius-sm:   2px;               --radius-md:   4px;               --radius-lg:   6px;               --radius-full: 9999px;
+  /* --------------------------------------------------
+     Elevation — gold-tinted shadows on near-black
+     -------------------------------------------------- */
+
+  --elevation-1: 0 1px 3px  rgba(201, 162, 75, 0.08),
+                 0 1px 2px  rgba(201, 162, 75, 0.06);
+  --elevation-2: 0 4px 12px rgba(138, 106, 47, 0.12),
+                 0 2px 4px  rgba(138, 106, 47, 0.08);
+  --elevation-3: 0 8px 32px rgba(138, 106, 47, 0.18),
+                 0 4px 8px  rgba(138, 106, 47, 0.10);
+  /* --------------------------------------------------
+     Motion grammar — restrained, aristocratic
+     -------------------------------------------------- */
+
+  --motion-duration-instant: 0ms;          --motion-duration-fast:    150ms;        --motion-duration-normal:  300ms;        --motion-duration-slow:    900ms;
+  --motion-ease-default: cubic-bezier(0.4, 0, 0.2, 1);        --motion-ease-out:     cubic-bezier(0, 0, 0.2, 1);          --motion-ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  /* --------------------------------------------------
+     Accessibility
+     -------------------------------------------------- */
+
+  /*
+     When the user prefers reduced motion, all non-instant durations
+     collapse to 0ms. The instant token is already 0ms and requires
+     no override.
+  */
+}
+
+/* --------------------------------------------------
+   Reduced-motion override
+   -------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast:   0ms;     --motion-duration-normal: 0ms;     --motion-duration-slow:   0ms;   }
+}

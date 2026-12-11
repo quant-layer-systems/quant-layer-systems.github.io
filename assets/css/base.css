@@ -1,0 +1,1257 @@
+/* ============================================================
+   Quant Layer Systems — base shell
+   Shared across every page. Tokens only; no hard-coded hex.
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-bg);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  padding: var(--space-10) var(--space-5) var(--space-8);
+  max-width: 72rem;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+a:visited {
+  color: var(--color-text-muted);
+}
+
+a:hover {
+  color: var(--color-gold-300);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--space-5);
+  top: calc(-1 * var(--space-10));
+  z-index: 3;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: var(--space-3);
+}
+
+/* Floating badges — outside the lockup clearspace, fixed to the viewport. */
+.badge {
+  position: fixed;
+  top: var(--space-4);
+  z-index: 3;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-bg);
+  color: var(--color-accent);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.badge--github {
+  right: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+/* Header and lockup. */
+header {
+  padding-top: var(--space-6);
+}
+
+.lockup {
+  display: inline-block;
+  margin-bottom: var(--space-7);
+}
+
+/* Before the menu: same spacing as when it sat at the top of the header. */
+body > .lockup {
+  margin: var(--space-6) 0 var(--space-4);
+}
+
+/* Desktop: logo, menu and GitHub share one row at the top edge. */
+@media (min-width: 64rem) {
+  body > .lockup {
+    position: absolute;
+    z-index: 21;
+    top: var(--space-4);
+    margin: 0;
+  }
+  body > .lockup img {
+    height: 52px;
+  }
+  .badge {
+    top: calc(var(--space-4) + 0.75rem);
+  }
+}
+
+.lockup img {
+  width: auto;
+  height: 64px;
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--color-accent);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 var(--space-5);
+  font-size: var(--font-size-5xl);
+}
+
+h2 {
+  margin: var(--space-9) 0 var(--space-4);
+  font-size: var(--font-size-2xl);
+}
+
+h3 {
+  margin: var(--space-6) 0 var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-md);
+}
+
+p {
+  margin: 0 0 var(--space-4);
+  max-width: 68ch;
+}
+
+.lead {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-snug);
+}
+
+header hr {
+  margin: var(--space-6) 0 var(--space-8);
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-accent) 70%, transparent);
+}
+
+main {
+  display: block;
+}
+
+section {
+  margin-bottom: var(--space-8);
+}
+
+ul,
+ol {
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-5);
+  max-width: 68ch;
+}
+
+li {
+  margin-bottom: var(--space-2);
+}
+
+table {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 0 var(--space-4);
+  border-collapse: collapse;
+  font-family: var(--font-body);
+}
+
+caption {
+  margin-bottom: var(--space-3);
+  text-align: left;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+th,
+td {
+  padding: var(--space-3) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  border-bottom-color: var(--color-accent-dim);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.04em;
+}
+
+/* Top navigation bar. */
+nav[aria-label="Primary pages"] {
+  margin: 0 0 var(--space-5);
+  padding: 0 var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--color-accent-dim) 55%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-bg) 60%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+nav[aria-label="Primary pages"] h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+nav[aria-label="Primary pages"] ul {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0 var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.04em;
+  overflow-x: auto;
+}
+
+nav[aria-label="Primary pages"] li {
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+nav[aria-label="Primary pages"] a {
+  position: relative;
+  display: inline-block;
+  padding: var(--space-3) 0;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Groups keep the bar short; it may still break past the reading column on desktop
+   so no label ever folds to a second line. */
+@media (min-width: 48.01rem) {
+  nav[aria-label="Primary pages"] {
+    position: relative;
+    z-index: 20;
+    box-sizing: border-box;
+    width: min(88rem, 96vw);
+    margin-inline: calc((100% - min(88rem, 96vw)) / 2);
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* The wide nav only centres; the visible frame hugs the items. */
+  nav[aria-label="Primary pages"] ul {
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0 var(--space-4);
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+    border: 1px solid color-mix(in srgb, var(--color-accent-dim) 55%, transparent);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--color-bg) 60%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    position: relative;
+  }
+  .badge--github {
+    z-index: 22;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 50%, transparent);
+    border-radius: var(--radius-sm);
+  }
+  .badge--github:hover {
+    color: var(--color-gold-100);
+    border-color: var(--color-gold-300);
+  }
+}
+
+/* Top row: the menu frame breathes gold and light sweeps its edges. */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  nav[aria-label="Primary pages"] ul {
+    animation: frame-glow 5s ease-in-out infinite;
+  }
+  .badge--github {
+    animation: halo-pulse 3.5s ease-in-out infinite;
+  }
+  nav[aria-label="Primary pages"] ul::before,
+  nav[aria-label="Primary pages"] ul::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 30%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold-100), transparent);
+    animation: beam 7s linear infinite;
+    pointer-events: none;
+  }
+  nav[aria-label="Primary pages"] ul::after {
+    top: auto;
+    bottom: -1px;
+    animation-direction: reverse;
+  }
+}
+
+@keyframes frame-glow {
+  50% {
+    box-shadow: 0 0 22px color-mix(in srgb, var(--color-gold-500) 30%, transparent);
+  }
+}
+
+@keyframes beam {
+  0% { opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(233%); }
+}
+
+.insignia {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  /* Only the logo and menu rise to the top row; the page below keeps its place. */
+  nav[aria-label="Primary pages"] {
+    top: calc(var(--space-4) - var(--space-10));
+  }
+  /* The insignia fills the slot the logo left, so the header keeps its place:
+     -84px (menu box + gap) + 154px + 42px = the old logo's 64px + 48px. */
+  .insignia {
+    display: block;
+    width: 640px;
+    max-width: 60%;
+    height: 154px;
+    margin: -84px 0 42px;
+    background: url(/media/derived/web/insignia.webp) left center / contain no-repeat;
+    mix-blend-mode: screen;
+    -webkit-mask-image: linear-gradient(90deg, #fff 80%, transparent);
+    mask-image: linear-gradient(90deg, #fff 80%, transparent);
+  }
+}
+
+/* Contact leads the menu and is the one action, so it carries the accent. */
+.nav-contact {
+  color: var(--color-gold-300);
+  font-weight: 600;
+}
+
+nav[aria-label="Primary pages"] a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--space-2);
+  height: 1px;
+  background: var(--color-gold-300);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-duration-normal) var(--motion-ease-out);
+}
+
+nav[aria-label="Primary pages"] a:hover {
+  color: var(--color-gold-100);
+}
+
+nav[aria-label="Primary pages"] a:hover::after,
+nav[aria-label="Primary pages"] a:focus-visible::after {
+  transform: none;
+}
+
+/* Grouped menu: a group name opens its pages on click. */
+.nav-group summary {
+  padding: var(--space-3) 0;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+}
+.nav-group summary::-webkit-details-marker {
+  display: none;
+}
+.nav-group summary::after {
+  content: "▾";
+  display: inline-block;
+  margin-left: 0.4em;
+  transition: rotate var(--motion-duration-fast);
+}
+.nav-group [open] > summary::after {
+  rotate: 180deg;
+}
+.nav-group summary:hover,
+.nav-group [open] > summary,
+.nav-group:has([aria-current]) summary {
+  color: var(--color-gold-100);
+}
+.nav-group [open] > summary {
+  box-shadow: inset 0 -2px var(--color-gold-300);
+}
+nav[aria-label="Primary pages"] .nav-group ul {
+  display: block;
+  width: auto;
+  max-width: none;
+  padding: 0 0 0 var(--space-4);
+  border: 0;
+  background: none;
+}
+nav[aria-label="Primary pages"] .nav-group li a::before,
+nav[aria-label="Primary pages"] .nav-group li a::after {
+  display: none;
+}
+nav[aria-label="Primary pages"] .nav-group a[aria-current] {
+  box-shadow: inset 2px 0 var(--color-gold-300);
+}
+@media (min-width: 48.01rem) {
+  .nav-group details {
+    position: relative;
+  }
+  nav[aria-label="Primary pages"] .nav-group ul {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    left: 50%;
+    translate: -50% 0;
+    z-index: 20;
+    width: max-content;
+    min-width: 15rem;
+    padding: var(--space-1) 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-accent-dim) 55%, transparent);
+    background: color-mix(in srgb, var(--color-bg) 94%, var(--color-gold-700));
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  }
+  .nav-group li + li {
+    border-top: 1px solid color-mix(in srgb, var(--color-accent-dim) 30%, transparent);
+  }
+  nav[aria-label="Primary pages"] .nav-group li a {
+    display: block;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--font-size-sm);
+  }
+  .nav-group li a:hover {
+    background: color-mix(in srgb, var(--color-gold-500) 12%, transparent);
+  }
+}
+
+footer {
+  margin-top: var(--space-9);
+  padding-top: var(--space-5);
+  border-top: 1px solid color-mix(in srgb, var(--color-accent-dim) 30%, transparent);
+  color: var(--color-text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+}
+
+.footer-entity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.footer-entity img {
+  height: 28px;
+  width: auto;
+}
+
+.footer-entity a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.footer-links,
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  max-width: none;
+}
+
+.footer-links a,
+.legal-links a {
+  text-decoration: none;
+}
+
+.legal-links {
+  color: var(--color-text-muted);
+}
+
+.footer-note {
+  max-width: 68ch;
+  margin: 0;
+  line-height: var(--line-height-relaxed);
+}
+
+/* The address is the destination of every Contact action, so it reads plainly. */
+.contact-address {
+  margin: var(--space-4) 0;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-xl);
+  overflow-wrap: anywhere;
+}
+
+.contact-address a {
+  color: var(--color-gold-100);
+  text-decoration: none;
+}
+
+/* Aristocratic layer — gold washes, glow, diamond markers, display font. */
+
+@font-face {
+  font-family: "Orbitron";
+  src: url("/assets/fonts/Orbitron.ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* Gold brand wash — two fixed radial glows, like polished metal behind the page. */
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(55vw 45vh at 5% 0%, color-mix(in srgb, var(--color-gold-500) 15%, transparent), transparent 60%),
+    radial-gradient(45vw 40vh at 100% 100%, color-mix(in srgb, var(--color-gold-700) 16%, transparent), transparent 60%);
+}
+
+/* Lockup with a breathing gold halo. */
+.lockup img {
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--color-gold-500) 40%, transparent));
+  animation: halo-pulse 3.5s ease-in-out infinite;
+}
+
+@keyframes halo-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--color-gold-500) 40%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 34px color-mix(in srgb, var(--color-gold-300) 55%, transparent));
+  }
+}
+
+/* Gold foil shimmer across the hero heading — a slow gradient sweep. */
+header h1 {
+  background: linear-gradient(100deg, var(--color-gold-100), var(--color-gold-300) 45%, var(--color-gold-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(var(--font-size-4xl), 7vw, var(--font-size-7xl));
+  animation: foil-shimmer 5s ease-in-out infinite;
+  background-size: 200% 100%;
+}
+
+@keyframes foil-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Diamond sparkle burst on nav hover — a tiny rotated square flashes. */
+nav[aria-label="Primary pages"] a:hover::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 4px;
+  height: 4px;
+  background: var(--color-gold-100);
+  transform: rotate(45deg);
+  animation: sparkle-pop 0.6s var(--motion-ease-out) forwards;
+  pointer-events: none;
+}
+
+@keyframes sparkle-pop {
+  0% { opacity: 0; transform: rotate(45deg) scale(0); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(45deg) scale(4); }
+}
+
+/* Gold edge shimmer on section panels. */
+main > section {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-accent) 55%, transparent), 0 0 28px color-mix(in srgb, var(--color-gold-700) 12%, transparent);
+  animation: edge-glow 6s ease-in-out infinite;
+}
+
+@keyframes edge-glow {
+  0%, 100% { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-accent) 45%, transparent), 0 0 24px color-mix(in srgb, var(--color-gold-700) 10%, transparent); }
+  50% { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-gold-300) 65%, transparent), 0 0 40px color-mix(in srgb, var(--color-gold-500) 20%, transparent); }
+}
+
+/* Diamond bullet — a small rotated square marker. */
+.diamonds {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.diamonds li {
+  position: relative;
+  padding-left: 1.4em;
+}
+.diamonds li::before {
+  content: "";
+  position: absolute;
+  left: 0.1em;
+  top: 0.55em;
+  width: 0.5em;
+  height: 0.5em;
+  transform: rotate(45deg);
+  border: 1.5px solid var(--color-accent-dim);
+}
+
+/* Hover lift on cards with 3D tilt. */
+.pillar {
+  transition: border-color var(--motion-duration-normal) var(--motion-ease-default), transform var(--motion-duration-normal) var(--motion-ease-default);
+  transform-style: preserve-3d;
+  perspective: 1200px;
+}
+.pillar:hover {
+  transform: translateY(-3px) rotateX(2deg) rotateY(1deg);
+}
+.tiles li {
+  transition: box-shadow var(--motion-duration-normal) var(--motion-ease-default), transform var(--motion-duration-fast) var(--motion-ease-default);
+}
+.tiles li:hover {
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-gold-500) 15%, transparent);
+  transform: translateY(-2px);
+}
+
+/* Active nav marker — gold with visible underline, no animation. */
+nav[aria-label="Primary pages"] a[aria-current="page"] {
+  color: var(--color-gold-100);
+}
+nav[aria-label="Primary pages"] a[aria-current="page"]::after {
+  transform: none;
+}
+
+/* Haze canvas — diagonal light beam and gold dust behind every page. */
+.haze {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Gold gradient text for key headings on home. */
+.pillar h3,
+#method h2 {
+  font-family: "Orbitron", var(--font-display);
+  letter-spacing: 0.04em;
+  background: linear-gradient(110deg, var(--color-gold-100), var(--color-gold-300) 50%, var(--color-gold-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cinematic layer — one backdrop per page, then grain, panels and foil type. */
+html {
+  position: relative;
+  --hero: url("/media/derived/web/motif-lattice.webp");
+}
+
+html:has(.page-legal){--hero:url("/media/derived/web/backdrop-legal.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/legal.png");--page-anim:url("/media/derived/anim/sec/hero-legal.svg");--pp:74% 34%;--ps:auto 34%;}
+html:has(.page-references){--hero:url("/media/derived/web/backdrop-references.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/references.png");--page-anim:url("/media/derived/anim/sec/hero-references.svg");--pp:74% 38%;--ps:auto 42%;}
+html:has(.page-mentorship){--hero:url("/media/derived/web/backdrop-mentorship.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/mentorship.png");--page-anim:url("/media/derived/anim/sec/hero-mentorship.svg");--pp:50% 24%;--ps:auto 34%;}
+.mentor{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--space-5);align-items:center}
+.mentor-portrait{margin:0;position:relative}
+.mentor-tee{position:absolute;left:33.4%;top:55.75%;width:9.6%;aspect-ratio:1;background:url("/media/derived/web/emblem.webp") center/contain no-repeat;opacity:.94;animation:tee-glow 4s ease-in-out infinite}
+.mentor-tee::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,244,214,.95) 50%,transparent 65%) -150% 0/250% 100% no-repeat;-webkit-mask:url("/media/derived/web/emblem.webp") center/contain no-repeat;mask:url("/media/derived/web/emblem.webp") center/contain no-repeat;animation:tee-shine 4s ease-in-out infinite}
+@keyframes tee-glow{0%,100%{filter:drop-shadow(0 0 2px rgba(201,162,75,.35))}50%{filter:drop-shadow(0 0 9px rgba(232,199,122,.85))}}
+@keyframes tee-shine{0%,40%{background-position:150% 0}75%,100%{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){.mentor-tee,.mentor-tee::after{animation:none}}.mentor h2{margin-top:0}.mentor-portrait img,.mentor-clx{width:100%;height:auto;display:block}
+.mentor-clx{max-width:28rem;margin-top:var(--space-4)}
+@media (max-width:48rem){.mentor{grid-template-columns:1fr;gap:0}.mentor-portrait{max-width:17rem;margin-inline:auto}}
+html:has(.page-home){--hero:url("/media/derived/web/hero.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/home.png");--page-anim:url("/media/derived/anim/sec/hero-home.svg");--pp:74% 48%;--ps:auto 50%;}
+html:has(.page-about){--hero:url("/media/derived/web/backdrop-about.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/about.png");--page-anim:url("/media/derived/anim/sec/hero-about.svg");--pp:64% 38%;--ps:auto 40%;}
+html:has(.page-capabilities){--hero:url("/media/derived/web/backdrop-capabilities.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/capabilities.png");--page-anim:url("/media/derived/anim/sec/hero-capabilities.svg");--pp:56% 40%;--ps:auto 40%;}
+html:has(.page-credentials){--hero:url("/media/derived/web/backdrop-credentials.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/credentials.png");--page-anim:url("/media/derived/anim/sec/hero-credentials.svg");--pp:76% 40%;--ps:auto 42%;}
+html:has(.page-engagement){--hero:url("/media/derived/web/backdrop-engagement.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/engagement.png");--page-anim:url("/media/derived/anim/sec/hero-engagement.svg");--pp:79% 30%;--ps:auto 34%;}
+html:has(.page-method){--hero:url("/media/derived/web/backdrop-method.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/method.png");--page-anim:url("/media/derived/anim/sec/hero-method.svg");--pp:54% 40%;--ps:auto 42%;}
+html:has(.page-projects){--hero:url("/media/derived/web/projects-hero.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/projects-page.png");--page-anim:url("/media/derived/anim/sec/hero-projects.svg");--pp:50% 32%;--ps:auto 36%;}
+html:has(.page-sw){--hero:url("/media/derived/web/backdrop-software.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/software-development.png");--page-anim:url("/media/derived/anim/sec/hero-software.svg");--pp:50% 34%;--ps:auto 38%;}
+html:has(.page-ai){--hero:url("/media/derived/web/backdrop-ai.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/ai-ml.png");--page-anim:url("/media/derived/anim/sec/hero-ai.svg");--pp:50% 35%;--ps:auto 40%;}
+html:has(.page-trading){--hero:url("/media/derived/web/backdrop-trading.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/algorithmic-trading.png");--page-anim:url("/media/derived/anim/sec/hero-trading.svg");--pp:72% 37%;--ps:auto 38%;}
+html:has(.page-blockchain){--hero:url("/media/derived/web/backdrop-blockchain.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/blockchain.png");--page-anim:url("/media/derived/anim/sec/hero-blockchain.svg");--pp:74% 40%;--ps:auto 42%;}
+html:has(.page-enterprise){--hero:url("/media/derived/web/backdrop-enterprise.webp");--hero-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/enterprise-architecture.png");--page-anim:url("/media/derived/anim/sec/hero-enterprise.svg");--pp:52% 33%;--ps:auto 38%;}
+
+html::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: 820px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 90%, transparent), color-mix(in srgb, var(--color-bg) 35%, transparent)),
+    var(--hero-hd, none) center top / cover no-repeat,
+    var(--hero) center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(black 45%, transparent);
+  mask-image: linear-gradient(black 45%, transparent);
+}
+
+/* The page scene shares the backdrop's exact box and fade, so it tracks the image it sits on. */
+html::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: 820px;
+  pointer-events: none;
+  background-image: var(--page-anim, none);
+  background-position: var(--pp, 60% 36%);
+  background-size: var(--ps, auto 40%);
+  background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(black 45%, transparent);
+  mask-image: linear-gradient(black 45%, transparent);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+}
+
+body > header,
+body > main,
+body > nav,
+body > footer,
+body > hr {
+  position: relative;
+  z-index: 1;
+}
+
+header h1 {
+  background: linear-gradient(100deg, var(--color-gold-100), var(--color-gold-300) 45%, var(--color-gold-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(var(--font-size-4xl), 7vw, var(--font-size-7xl));
+}
+
+header .lead {
+  max-width: 54ch;
+}
+
+header .promise {
+  margin-bottom: 0;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+
+.sheen,
+header + hr {
+  position: relative;
+  overflow: hidden;
+  height: 1px;
+  margin: var(--space-6) 0;
+  border: 0;
+  border-top: 1px solid rgba(201, 162, 75, 0.7);
+}
+
+/* Diamond center mark on every hr. */
+hr {
+  position: relative;
+  overflow: visible;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid rgba(201, 162, 75, 0.7);
+  margin: var(--space-6) 0;
+}
+
+hr::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(201, 162, 75, 0.6);
+  background: var(--color-bg);
+}
+
+.sheen::after,
+header + hr::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 160px;
+  height: 3px;
+  background: rgba(246, 230, 176, 0.18);
+  transform: translateX(-160px);
+  animation: sheen-sweep 900ms var(--motion-ease-out) 120ms 1 both;
+}
+
+@keyframes sheen-sweep {
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+main > section {
+  margin-bottom: var(--space-5);
+  padding: var(--space-6);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface) 90%, transparent), color-mix(in srgb, var(--color-bg) 55%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-accent) 55%, transparent);
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 16px, 100% 100%, 28px 100%, 0 calc(100% - 16px));
+}
+
+/* The golden rule above already opens the page; the first panel drops its own top edge. */
+hr + main > section:first-child {
+  box-shadow: 0 0 28px color-mix(in srgb, var(--color-gold-700) 12%, transparent);
+}
+
+
+
+/* Background art. Each block names its own scene in --sec; the mask keeps the text side clear. */
+main > section,
+.group,
+.stage,
+.example,
+.mandate,
+.lb {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Worked examples are full-width prose, so the art needs a clear strip of its own. */
+.example {
+  padding-right: 10rem;
+}
+
+/* .offer-cards li::before is already the numbered badge, so these carry their art on ::after. */
+.stage::after,
+.mandate::after,
+main > section::before,
+.group::before,
+.example::before,
+.lb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sec, none) right center / contain no-repeat;
+  opacity: 0.4;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #fff 45%);
+  mask-image: linear-gradient(90deg, transparent, #fff 45%);
+}
+
+.example::before {
+  background-position: right 1.5rem center;
+  background-size: 7rem auto;
+}
+
+main h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+main h2::before {
+  content: "";
+  flex: 0 0 9px;
+  height: 9px;
+  border: 1px solid var(--color-accent);
+  transform: rotate(45deg);
+}
+
+main > section > h2:first-child {
+  margin-top: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  background: linear-gradient(110deg, var(--color-gold-300), var(--color-gold-500), var(--color-gold-300));
+  background-size: 200% 100%;
+  color: var(--color-ink-950);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 8px, 100% 100%, 14px 100%, 0 calc(100% - 8px));
+  animation: btn-shimmer 4s ease-in-out infinite;
+  transition: filter var(--motion-duration-fast) var(--motion-ease-default), transform var(--motion-duration-fast) var(--motion-ease-default);
+}
+
+/* Each action carries its own small motif in the space around it. */
+.actions a {
+  position: relative;
+  isolation: isolate;
+}
+
+.actions a::before {
+  content: "";
+  position: absolute;
+  inset: -0.7rem -1.1rem;
+  z-index: -1;
+  background: var(--ba, none) center / contain no-repeat;
+  opacity: 0.5;
+}
+
+.btn:visited,
+.btn:hover {
+  color: var(--color-ink-950);
+}
+
+.btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-accent-dim);
+}
+
+.btn--ghost,
+.btn--ghost:visited,
+.btn--ghost:hover {
+  color: var(--color-text);
+}
+
+@supports (animation-timeline: view()) {
+  main > section {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 35%;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  header h1 {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheen::after,
+  header + hr::after {
+    animation: none;
+    transform: translateX(100vw);
+  }
+
+  .floating-diamond {
+    animation: none !important;
+    opacity: 0.06 !important;
+  }
+}
+
+/* Floating diamond drift keyframe. */
+@keyframes diamond-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-12px) rotate(45deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(90deg);
+  }
+  75% {
+    transform: translateY(-18px) rotate(135deg);
+  }
+}
+
+/* Utility for scope-restricted reading columns. */
+.narrow {
+  max-width: 68ch;
+}
+
+/* Hamburger — hidden on desktop, shown in the mobile block below. */
+.nav-toggle,
+.nav-hamburger {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  body {
+    padding: var(--space-3) var(--space-3) var(--space-6);
+  }
+
+  /* Phone top row, as on desktop: menu button, logo, GitHub. The hero starts right under
+     it, so the title, the lead and the actions are on the first screen. */
+  body > .lockup {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+  }
+
+  body > .lockup img {
+    height: 48px;
+  }
+
+  body > header {
+    padding-top: var(--space-5);
+  }
+
+  header h1 {
+    margin-bottom: var(--space-3);
+  }
+
+  header .lead {
+    font-size: var(--font-size-md);
+  }
+
+  /* One flowing line: the email follows the dash instead of standing in its own column. */
+  .footer-entity {
+    display: block;
+  }
+
+  .footer-entity img {
+    display: inline-block;
+    margin-right: var(--space-2);
+    vertical-align: middle;
+  }
+
+  main > section {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  /* Contain, not cover: a tall phone section would otherwise crop the scene to a sliver. */
+  main > section::before {
+    background-position: center;
+    background-size: contain;
+    opacity: 0.26;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #fff 45%);
+    mask-image: linear-gradient(180deg, transparent, #fff 45%);
+  }
+
+  html::after {
+    height: 520px;
+    background-position: 92% 14%;
+    background-size: auto 26%;
+  }
+
+  .contact-address {
+    font-size: var(--font-size-md);
+  }
+
+  .actions {
+    gap: var(--space-4) var(--space-3);
+  }
+
+  .actions a::before {
+    inset: -0.35rem -0.6rem;
+    opacity: 0.4;
+  }
+
+  h1 {
+    font-size: var(--font-size-4xl);
+  }
+
+  .badge {
+    top: calc(var(--space-3) + 0.6rem);
+  }
+
+  .badge--github {
+    right: var(--space-3);
+  }
+
+  .nav-hamburger {
+    position: fixed;
+    top: var(--space-4);
+    left: var(--space-4);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: var(--space-2);
+    cursor: pointer;
+  }
+
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--color-gold-100);
+    transition: transform 0.3s var(--motion-ease-default), opacity 0.2s;
+  }
+
+  .nav-toggle:checked + .nav-hamburger span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle:checked + .nav-hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle:checked + .nav-hamburger span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  nav[aria-label="Primary pages"] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 9;
+    width: 280px;
+    max-width: 80vw;
+    margin: 0;
+    padding: var(--space-10) var(--space-5) var(--space-5);
+    border: 0;
+    border-right: 1px solid var(--color-accent-dim);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--color-bg) 97%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    transform: translateX(-100%);
+    transition: transform 0.3s var(--motion-ease-out);
+    overflow-y: auto;
+  }
+
+  .nav-toggle:checked ~ nav[aria-label="Primary pages"] {
+    transform: translateX(0);
+  }
+
+  /* Overlay behind menu */
+  .nav-toggle:checked ~ nav[aria-label="Primary pages"]::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(0,0,0,0.6);
+    pointer-events: all;
+  }
+
+  nav[aria-label="Primary pages"] ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  nav[aria-label="Primary pages"] .nav-group li a {
+    padding-left: var(--space-3);
+  }
+
+  nav[aria-label="Primary pages"] a,
+  .nav-group summary {
+    display: block;
+    padding: var(--space-3) 0;
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-accent-dim) 30%, transparent);
+  }
+}
+
+@media print {
+  body {
+    max-width: none;
+    padding: 0;
+    color: var(--color-ink-950);
+    background: #fff;
+  }
+
+  .badge,
+  .skip,
+  .lockup,
+  nav[aria-label="Primary pages"],
+  html::before,
+  body::before,
+  .haze,
+  .floating-diamond {
+    display: none;
+  }
+
+  main > section::before {
+    display: none;
+  }
+
+  main > section {
+    clip-path: none;
+    background: none;
+    box-shadow: none;
+  }
+
+  a::after {
+    content: " (" attr(href) ")";
+    font-size: var(--font-size-xs);
+  }
+}

@@ -1,0 +1,237 @@
+/* ============================================================
+   /method — page local styles
+   Tokens and the four admissible rgba values only.
+   ============================================================ */
+
+body.page-method {
+  --grain-opacity: 0.05;
+  counter-reset: stage;
+}
+
+/* z 3 — the interactive content plane. */
+#stages .ribbon {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  margin-bottom: var(--space-6);
+  border: 1px solid var(--color-border);
+}
+
+#stages .ribbon svg {
+  display: block;
+  min-width: 720px;
+  width: 100%;
+  height: auto;
+}
+
+#stages ol {
+  list-style: none;
+  padding: 0;
+  max-width: 72rem;
+  counter-reset: stage;
+}
+
+#stages li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+  scroll-margin-top: var(--space-6);
+}
+
+#stages li::before {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  counter-increment: stage;
+  content: counter(stage, decimal-leading-zero);
+  color: var(--color-accent-dim);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-snug);
+}
+
+#stages li h3,
+#stages li p {
+  grid-column: 2;
+}
+
+#stages li h3 {
+  margin-top: 0;
+  font-weight: 600;
+}
+
+#stages li:target {
+  outline: 2px solid var(--color-focus);
+  outline-offset: var(--space-2);
+}
+
+#stages li:target::before {
+  color: var(--color-accent);
+}
+
+/* Readiness table. */
+#readiness table {
+  table-layout: fixed;
+}
+
+#readiness th[scope="row"] {
+  width: 14rem;
+  color: var(--color-gold-100);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-snug);
+}
+
+#readiness .class-conditional {
+  color: var(--color-gold-500);
+}
+
+#readiness .class-not-yet {
+  color: var(--color-gold-700);
+}
+
+#readiness .promise {
+  margin-top: var(--space-6);
+  color: var(--color-gold-100);
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-snug);
+}
+
+.qualifier {
+  max-width: 68ch;
+  color: var(--color-text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Commercial appendix. */
+#appendix table {
+  font-size: var(--font-size-sm);
+}
+
+#appendix th:first-child,
+#appendix td:first-child {
+  width: 4rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+#appendix dl {
+  max-width: 68ch;
+}
+
+#appendix dt {
+  margin-top: var(--space-4);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+
+#appendix dd {
+  margin: var(--space-1) 0 0;
+}
+
+#appendix .example {
+  max-width: 68ch;
+  padding: var(--space-4);
+  border-left: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+#appendix .marker {
+  color: var(--color-text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > section {
+    animation: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  #stages li {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+
+  #readiness table,
+  #readiness tbody,
+  #readiness tr,
+  #readiness th,
+  #readiness td {
+    display: block;
+    width: auto;
+  }
+
+  #readiness thead {
+    display: none;
+  }
+
+  #readiness tr {
+    margin-bottom: var(--space-5);
+    border-bottom: 1px solid rgba(138, 106, 47, 0.45);
+  }
+
+  #readiness th[scope="row"] {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  #appendix table,
+  #appendix tbody,
+  #appendix tr,
+  #appendix th,
+  #appendix td {
+    display: block;
+    width: auto;
+  }
+
+  #appendix thead {
+    display: none;
+  }
+
+  /* Stacked cells lose their column, so each one states its own label. */
+  #appendix tr {
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid rgba(138, 106, 47, 0.45);
+  }
+
+  #appendix td[data-label]::before {
+    content: attr(data-label) " — ";
+    color: var(--color-accent);
+    font-family: var(--font-ui);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  #appendix th[scope="row"] {
+    padding: 0 0 var(--space-2);
+    border-bottom: 0;
+    color: var(--color-gold-100);
+    font-family: var(--font-ui);
+  }
+
+  #appendix th[scope="row"]::before {
+    content: "Stage ";
+  }
+
+  #appendix td {
+    padding: var(--space-1) 0;
+  }
+}
+
+@media print {
+  body.page-method::before,
+  .sheen::after {
+    display: none;
+  }
+
+  #stages li {
+    break-inside: avoid;
+  }
+}

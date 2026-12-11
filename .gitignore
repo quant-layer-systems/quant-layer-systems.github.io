@@ -1,0 +1,78 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+vendor/
+.pnpm-store/
+
+# Build artifacts
+bin/
+dist/
+Builds/
+/secretfetch
+build/
+target/
+out/
+!**/squad/out/
+!**/squad/out/.gitkeep
+*.o
+*.obj
+
+# Secrets & env
+.env
+*.env
+!*.env.example
+*service.json
+*_API_KEY*
+*_SECRET*
+*.pem
+*.key
+
+# Logs & temp
+*.log
+*.tmp
+tmp/
+temp/
+
+# Archives (keep source, not builds)
+*.tar
+*.tar.gz
+*.zip
+*.7z
+
+# OS package locks (per-project)
+Package.resolved
+yarn.lock
+package-lock.json
+pnpm-lock.yaml
+
+# OpenCode
+.opencode/squad/*.lock.json
+.opencode/bin/
+.opencode/.propagate/
+# Envelopes embed artifact payloads and evidence (may hold key material)
+# NEVER use the trailing-slash form: git cannot re-include a file under an excluded dir
+.opencode/envelopes/*
+!.opencode/envelopes/.gitkeep
+# .opencode/squad/out/*.json (root dispatch briefs, domain handoffs) stay TRACKED on purpose:
+# later agents list them in Receives-from and a fresh clone must resolve them.
+
+# Repo cruft (backups)
+*.bak
+*.bak-*
+*.pre-rescaffold
+.wrangler/

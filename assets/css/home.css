@@ -1,0 +1,261 @@
+/* Home — hero, pillar cards, capability tiles, method banner, section rail. */
+
+/* Hero diamond rain — falling gold diamonds behind the hero content. */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 15% 5%, var(--color-gold-100), transparent),
+    radial-gradient(1.5px 1.5px at 35% 15%, var(--color-gold-300), transparent),
+    radial-gradient(1px 1px at 55% 8%, var(--color-gold-100), transparent),
+    radial-gradient(2px 2px at 75% 20%, var(--color-gold-500), transparent),
+    radial-gradient(1px 1px at 85% 3%, var(--color-gold-100), transparent),
+    radial-gradient(1.5px 1.5px at 25% 25%, var(--color-gold-300), transparent),
+    radial-gradient(1px 1px at 65% 18%, var(--color-gold-100), transparent),
+    radial-gradient(1px 1px at 45% 10%, var(--color-gold-500), transparent);
+  animation: diamond-drift 8s linear infinite;
+}
+
+@keyframes diamond-drift {
+  0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: 10px 120px, -8px 140px, 15px 160px, -12px 100px, 5px 180px, -6px 130px, 8px 150px, -10px 170px; }
+}
+
+/* Desktop: the logo now lives in the top row, so the hero rises to sit just under
+   the insignia and its actions stay above the fold on a laptop screen. */
+@media (min-width: 64rem) {
+  .hero {
+    margin-top: calc(-1 * var(--space-8));
+  }
+}
+
+.hero .eyebrow,
+.hero h1,
+.hero .lead,
+.hero .actions,
+.hero .lockup {
+  position: relative;
+  z-index: 1;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.pillar {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 22rem;
+  padding: 11rem var(--space-5) var(--space-5);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-accent-dim) 60%, transparent);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--motion-duration-normal) var(--motion-ease-default);
+}
+
+.pillar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    var(--anim, none) top / var(--anim-w, 100%) auto no-repeat,
+    linear-gradient(180deg, color-mix(in srgb, var(--color-bg) var(--scrim, 35%), transparent), color-mix(in srgb, var(--color-bg) 94%, transparent) 50%),
+    var(--img-hd, none) center / cover no-repeat,
+    var(--img) center / cover no-repeat;
+  transition: transform var(--motion-duration-slow) var(--motion-ease-out);
+}
+
+.pillar:hover {
+  border-color: var(--color-accent);
+}
+
+.pillar:hover::before {
+  transform: scale(1.04);
+}
+
+/* WebP paints first; the full-resolution CDN original layers over it once loaded. */
+.pillar--quant {
+  --anim: url("/media/derived/anim/sec/home-pillar-quant.svg");
+  --img: url("/media/derived/web/motif-trading.webp");
+  --img-hd: url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/algorithmic-trading.png");
+}
+
+.pillar--enterprise {
+  --anim: url("/media/derived/anim/sec/home-pillar-ent.svg");
+  --img: url("/media/derived/web/motif-enterprise.webp");
+  --img-hd: url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/enterprise-architecture.png");
+}
+
+.pillar--sw {
+  --anim: url("/media/derived/anim/sec/home-pillar-sw.svg");
+  --img: url("/media/derived/web/motif-software.webp");
+  --img-hd: url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/software-development.png");
+}
+
+.pillar--ai {
+  --anim: url("/media/derived/anim/sec/home-pillar-ai.svg");
+  --img: url("/media/derived/web/motif-ai.webp");
+  --img-hd: url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/ai-ml.png");
+}
+
+.pillar--chain{--anim:url("/media/derived/anim/sec/home-pillar-chain.svg");--img:url("/media/derived/web/motif-blockchain.webp");--img-hd:url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/blockchain.png")}
+
+.pillar--opencentral {
+  --img: url("/media/derived/web/project-opencentral.webp");
+  --img-hd: url("https://pub-9b53b1a788f04362a42830e4a93f0ed2.r2.dev/spline-objects/open-central.png");
+}
+
+@media (min-width: 48.01rem) {
+  .pillar--opencentral::before {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 96%, transparent) 48%, color-mix(in srgb, var(--color-bg) 70%, transparent) 66%, transparent 90%),
+      url("/media/derived/anim/project-opencentral.svg") right / contain no-repeat;
+  }
+
+  .pillar--wide {
+    min-height: 15rem;
+  }
+}
+
+/* A featured project card runs the full width of the grid. */
+.pillar--wide {
+  grid-column: 1 / -1;
+  min-height: 0;
+  padding: var(--space-5);
+}
+
+.pillar h3 {
+  margin-top: 0;
+  color: var(--color-gold-100);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+}
+
+.pillar p:last-child {
+  margin-bottom: 0;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-3);
+  max-width: none;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.tiles li {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--color-accent-dim) 50%, transparent);
+  border-left: 2px solid var(--color-accent);
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-sm);
+  transition: border-color var(--motion-duration-fast) var(--motion-ease-default);
+}
+
+.tiles li:hover {
+  border-color: var(--color-gold-300);
+}
+
+.capbg{padding:var(--space-4) var(--space-4) 1px;margin-bottom:var(--space-4);border:1px solid var(--color-border);background:var(--bg) center/cover}
+.capbg h3{margin-top:0}
+.capbg .tiles li{background:color-mix(in srgb,var(--color-surface) 55%,transparent)}
+
+#method {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--color-bg) 96%, transparent) 35%, color-mix(in srgb, var(--color-bg) 30%, transparent)),
+    url("/media/derived/anim/sec/home-method.svg") right center / contain no-repeat;
+}
+
+.rail {
+  display: none;
+}
+
+@media (min-width: 72rem) {
+  .rail {
+    position: fixed;
+    top: 50%;
+    right: var(--space-4);
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    transform: translateY(-50%);
+    font-family: var(--font-ui);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .rail a {
+    padding: var(--space-1) 0;
+    border-right: 2px solid var(--color-accent-dim);
+    padding-right: var(--space-3);
+    color: var(--color-text-muted);
+    text-align: right;
+    text-decoration: none;
+  }
+
+  .rail a:hover,
+  .rail a:focus-visible {
+    border-right-color: var(--color-gold-300);
+    color: var(--color-gold-100);
+  }
+
+  /* Contact heads the rail and is the one action, so it carries the accent. */
+  .rail .rail-contact {
+    border-right-color: var(--color-gold-300);
+    color: var(--color-gold-300);
+    font-weight: 600;
+  }
+}
+
+/* Five domain cards: three across, then two wider; tablet pairs them and the odd one spans. */
+@media (min-width:72.01rem){.pillars{grid-template-columns:repeat(6,minmax(0,1fr))}.pillar:not(.pillar--wide){grid-column:span 2}.pillar:nth-child(n+4){grid-column:span 3;--anim-w:66.67%;padding-top:13rem}}
+@media (min-width: 48.01rem) and (max-width: 72rem) {
+  .pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pillar:last-child:nth-child(odd){grid-column:1/-1}
+}
+
+@media (max-width: 48rem) {
+  .pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pillar {
+    min-height: 18rem;
+    --anim-w: 15rem;
+    --scrim: 72%;
+  }
+}
+
+@media print {
+  .rail {
+    display: none;
+  }
+}
